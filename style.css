@@ -1,0 +1,124 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(71, 145, 116);
+    color: cornsilk;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    padding: 2rem 1rem; /* Space around for mobile */
+    text-align: center;
+    margin: 2rem;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem; /* More breathing room */
+    margin: 2rem;
+}
+
+.game {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px; /* Space between boxes */
+    width: min(90vw, 320px);
+}
+
+.box {
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    box-shadow: 0 0 1rem rgba(18, 238, 212, 0.4);
+    font-size: clamp(2rem, 8vmin, 3rem);
+    color: rgb(17, 106, 241);
+    background: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.15s ease;
+}
+
+.box:active {
+    transform: scale(0.95);
+}
+
+#reset {
+    padding: 0.8rem 1.8rem;
+    border-radius: 1rem;
+    box-shadow: 0 0 1rem rgba(196, 223, 43, 0.4);
+    background-color: rgb(84, 31, 6);
+    color: rgb(175, 207, 221);
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s ease;
+}
+
+#reset:hover {
+    background-color: rgb(102, 39, 8);
+}
+
+/* Popup styling */
+.popup-card {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-content {
+    background: rgb(3, 236, 193);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    max-width: 90%;
+}
+
+.popup-content h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+#close-popup {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background: #333;
+    color: white;
+}
+
+/* Mobile tweaks */
+@media (max-width: 500px) {
+    .game {
+        gap: 8px;
+        width: 95vw;
+    }
+
+    .container {
+        gap: 1.5rem;
+    }
+
+    #reset {
+        font-size: 0.9rem;
+        padding: 0.6rem 1.4rem;
+    }
+}
